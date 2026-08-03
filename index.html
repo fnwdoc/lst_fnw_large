@@ -1,2 +1,716 @@
 <!-- © FNW Advisory & Partners — PUV Score LST v2.0.0 (B2B Prospecção FNW, Hook Direto + 10 Perguntas Indutivas) -->
-<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>FNW Advisory — Inteligência Comercial Direta</title><meta name="description" content="Somente leads qualificados. Separamos os curiosos dos pacientes prontos para comprar e entregamos mastigado no seu WhatsApp."><meta name="robots" content="index, follow"><script src="https://cdn.tailwindcss.com"></script><style>@import "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap";:root{--plug-black:#000;--plug-dark:#111;--plug-gold:#0070F3;--plug-gold-hover:#3291ff;--plug-gray:#1e1e1e;--plug-muted:#ccc;--plug-white:#fff}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--plug-black);color:var(--plug-white);min-height:100vh;font-family:'Plus Jakarta Sans',sans-serif}.card-main{box-shadow:0 32px 80px rgba(0,0,0,0.9),0 0 0 1px rgba(0,112,243,0.15)}.btn-action{text-transform:uppercase;letter-spacing:.06em;cursor:pointer;background:linear-gradient(135deg,var(--plug-gold) 0%,var(--plug-gold-hover) 100%);border:none;border-radius:14px;font-weight:900;transition:all .3s;color:#fff!important}.btn-action:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,112,243,0.35)}.btn-action:disabled{cursor:not-allowed;background:#222;transform:none;color:#aaa!important}.option-card{cursor:pointer;color:#e0e0e0;background:#161616;border:1.5px solid #2a2a2a;border-radius:14px;font-weight:500;transition:all .2s}.option-card:hover{color:#fff;background:rgba(0,112,243,0.06);border-color:var(--plug-gold);transform:translateX(4px)}.option-selected{color:#fff!important;background:rgba(0,112,243,0.12)!important;border-color:var(--plug-gold)!important}.progress-bar{background:linear-gradient(90deg,var(--plug-gold),#79b8ff);transition:width .7s cubic-bezier(.4,0,.2,1)}input,select{color:var(--plug-white);background:#161616;border:1.5px solid #2a2a2a;border-radius:12px;outline:none;width:100%;padding:1rem 1.1rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;transition:border-color .2s}input:focus,select:focus{border-color:var(--plug-gold)}input::placeholder{color:#aaa}select option{background:#161616}@keyframes spin{to{transform:rotate(360deg)}}@keyframes fadeUp{0%{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.fade-up{animation:.4s both fadeUp}</style></head><body class="flex items-start justify-center min-h-screen"><div class="w-full" style="max-width:560px"><div class="card-main rounded-[2rem] overflow-hidden" style="background:#111"><div class="flex justify-between items-center px-6 py-5" style="background:#0a0a0a;border-bottom:1px solid #1e1e1e"><div class="flex items-center gap-3"><h2 style="font-weight:900;font-size:1.2rem;color:#fff;letter-spacing:-0.05em">FNW<span style="color:var(--plug-gold)">Advisory</span></h2></div></div><div class="relative overflow-hidden" style="background:#0a0a0a;padding:2rem 1.5rem 1.5rem"><div class="relative z-10"><h1 style="text-transform:uppercase;letter-spacing:-.02em;color:#fff;margin-bottom:.3rem;font-size:clamp(1.1rem,4vw,1.6rem);font-weight:900;line-height:1.2">SOMENTE LEADS QUALIFICADOS: DO LINK DA BIO DIRETO NO SEU WHATSAPP.</h1></div></div><div class="fade-up" id="screen-intro" style="background:#111;padding:1.5rem"><p style="color:#ccc;margin-bottom:.75rem;font-size:.88rem;line-height:1.7">Nós separamos os curiosos dos clientes prontos para comprar, e os entregamos <strong>mastigados</strong> para a sua equipe.</p><p style="color:#ccc;margin-bottom:1.8rem;font-size:.88rem;line-height:1.7">Isso é inteligência comercial pura e direta. Responda a este raio-x em menos de 3 minutos, experimente nossa tecnologia e veja os resultados aparecerem em <strong>3 dias</strong>.</p><div class="flex flex-col gap-3 mb-6"><div class="flex items-center gap-4 p-4 rounded-2xl" style="background:#1a1a1a;border:1px solid #2a2a2a"><span style="flex-shrink:0;font-size:1.3rem">🎯</span><span style="color:#fff;font-size:.88rem;font-weight:600">Filtro Anticuriosos</span></div><div class="flex items-center gap-4 p-4 rounded-2xl" style="background:#1a1a1a;border:1px solid #2a2a2a"><span style="flex-shrink:0;font-size:1.3rem">⚡</span><span style="color:#fff;font-size:.88rem;font-weight:600">Raio-X Imediato no WhatsApp</span></div></div><button class="w-full py-5 btn-action text-base shadow-xl flex items-center justify-center gap-2" id="btn-iniciar" onclick="startQuiz()" style="font-size:1rem">EXPERIMENTAR FILTRO AGORA ›</button></div><div class="hidden p-8" id="screen-quiz"><div class="mb-7"><div class="flex justify-between items-end mb-2"><span class="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg" id="pilar-name" style="color:var(--plug-gold);background:rgba(0,112,243,0.1)">Estratégia</span><span class="text-sm font-bold" id="quiz-percent" style="color:var(--plug-gold);opacity:.6">0%</span></div><div class="w-full h-1.5 rounded-full" style="background:#1e1e1e"><div class="progress-bar h-full rounded-full" id="quiz-progress-bar" style="width:0%"></div></div></div><h3 class="text-xl font-bold mb-7 leading-snug" id="question-text" style="color:#fff"></h3><div class="flex flex-col gap-3" id="options-container"></div><div class="mt-8 flex items-center justify-between"><button class="text-sm font-bold uppercase tracking-wider transition-colors invisible flex items-center gap-2" style="color:#ccc;cursor:pointer;background:0 0;border:none" id="btn-prev" onclick="prevQuestion()"><svg viewBox="0 0 24 24" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" width="16"><path d="m15 18-6-6 6-6"/></svg> Voltar</button><button class="px-10 py-3.5 btn-action text-sm" disabled id="btn-next" onclick="nextQuestion()">PRÓXIMA →</button></div></div><div class="hidden p-8 text-center" id="screen-lead"><div class="mb-7"><div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl" style="background:rgba(0,112,243,0.1);border:1px solid rgba(0,112,243,0.2)">🔐</div><h2 class="text-xl font-black uppercase tracking-tight mb-2" style="color:#fff">Diagnóstico Processado</h2><div class="h-0.5 w-12 mx-auto my-4 rounded-full" style="background:var(--plug-gold)"></div><p style="color:#ccc;font-size:.88rem;line-height:1.7">Informe seus dados para liberar a arquitetura do seu <strong>Score de Maturidade</strong> completo.</p></div><form class="flex flex-col gap-4 text-left" autocomplete="off" id="lead-form" onsubmit="generateResult(event)"><div id="autofill-bar" style="background:rgba(0,112,243,0.1);border:1px solid rgba(0,112,243,0.3);border-radius:10px;justify-content:space-between;align-items:center;gap:.75rem;padding:.65rem 1rem;display:none"><span style="color:var(--plug-gold);font-size:.75rem;font-weight:700">⚡ Último preenchimento salvo</span><div style="gap:.5rem;display:flex"><button type="button" onclick="autofill()" style="color:#fff;cursor:pointer;background:var(--plug-gold);border:none;border-radius:8px;padding:.35rem .85rem;font-family:inherit;font-size:.72rem;font-weight:900">Usar</button><button type="button" onclick="clearSaved()" style="color:#ccc;cursor:pointer;background:transparent;border:1px solid #444;border-radius:8px;padding:.35rem .7rem;font-family:inherit;font-size:.72rem;font-weight:700">Limpar</button></div></div><div><label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaa">Seu nome</label><input placeholder="Ex: João Silva" autocomplete="off" id="input-nome" required></div><div><label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaa">Nome da Empresa</label><input placeholder="Ex: Acme Corp" autocomplete="off" id="input-academia" required></div><div><label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaa">WhatsApp com DDD</label><input placeholder="11 99999-9999" autocomplete="off" id="input-whatsapp" required type="tel"></div><div><label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaa">Tipo de Negócio</label><select autocomplete="off" id="input-tipo" required><option disabled selected value="">Selecione</option><option value="Agência / Marketing Digital">Agência / Marketing Digital</option><option value="Consultoria / Assessoria">Consultoria / Assessoria</option><option value="SaaS / Tecnologia">SaaS / Tecnologia</option><option value="Clínica / Saúde">Clínica / Saúde (Ex: HOF)</option><option value="E-commerce / Varejo">E-commerce / Varejo</option><option value="Serviços B2B">Serviços B2B</option><option value="Infoprodutos / Educação">Infoprodutos / Educação</option><option value="Outro">Outro</option></select></div><div><label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaa">Ticket Médio (R$)</label><input type="number" placeholder="Qual o valor médio da sua venda (Ex: 1500)" autocomplete="off" id="input-ticket" required></div><div class="flex gap-4"><div class="flex-1"><label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaa">Vendas/Mês (Atual)</label><input type="number" placeholder="Ex: 20" autocomplete="off" id="input-vol-atual" required></div><div class="flex-1"><label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaa">Capacidade Plena</label><input type="number" placeholder="Ex: 50" autocomplete="off" id="input-vol-pleno" required></div></div><button class="w-full py-5 btn-action text-base mt-2 shadow-xl">VER MEU DIAGNÓSTICO →</button></form></div><div style="text-align:center;padding:3.5rem 2rem;display:none" id="screen-loading"><div style="border:3px solid #2a2a2a;border-top-color:var(--plug-gold);border-radius:50%;width:52px;height:52px;margin:0 auto 1.5rem;animation:.9s linear infinite spin"></div><p style="color:var(--plug-gold);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;font-weight:900">Processando Inteligência Comercial...</p></div><div class="hidden p-8" id="screen-result"><div class="text-center mb-6"><p class="text-[10px] font-black uppercase tracking-[.2em] mb-5" style="color:#ccc">Índice de Qualificação B2B</p><div class="relative inline-flex items-center justify-center"><svg class="w-44 h-44" style="transform:rotate(-90deg)"><defs><linearGradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%"><stop id="grad-stop-1" offset="0%" style="stop-color:#0070F3"/><stop id="grad-stop-2" offset="100%" style="stop-color:#0070F3"/></linearGradient></defs><circle cx="88" cy="88" fill="none" r="76" stroke="#1e1e1e" stroke-width="10"/><circle cx="88" cy="88" fill="none" id="score-circle" r="76" stroke="url(#gradient)" stroke-dasharray="477" stroke-dashoffset="477" stroke-linecap="round" stroke-width="10"/></svg><div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-5xl font-black" id="score-value" style="color:var(--plug-gold)">0</span><span class="text-[9px] font-black uppercase tracking-[.15em] mt-1" style="color:var(--plug-gold);opacity:.6">Score / 100</span></div></div></div><div class="mb-5 p-4 rounded-2xl text-center font-black uppercase tracking-tight text-base" id="result-status"></div><div class="rounded-2xl p-6 mb-6" style="background:#0a0a0a;border:1px solid #222;margin-bottom:2rem"><h4 class="font-black text-[10px] uppercase tracking-widest mb-3 pb-2" style="color:var(--plug-gold);border-bottom:1px solid #1e1e1e">Raio-X Comercial</h4><div id="calc-summary" style="color:#ccc;font-size:.88rem;line-height:1.75"></div></div><div class="rounded-2xl p-6 mb-6" id="box-cta-qualificado" style="background:linear-gradient(135deg,#0a1526,#050a14);border:1px solid rgba(0,112,243,0.3);display:none"><p class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#aaa">Próximo Passo:</p><h4 class="font-black text-base mb-2 leading-tight" style="color:#fff">Turbinar sua Eficiência Comercial</h4><p style="color:#ccc;margin-bottom:1.2rem;font-size:.82rem;line-height:1.65">Sua operação parece estar em um sólido caminho de crescimento. Talvez você esteja deixando receita na mesa e nós podemos turbinar isso trazendo mais leads mastigados com menos esforço.</p><a class="btn-action flex items-center justify-center gap-3 w-full py-4 rounded-2xl font-black text-sm uppercase tracking-wider" href="#" id="cta-vendedor-qualificado" target="_blank" style="text-decoration:none">FALAR SOBRE QUALIFICAÇÃO</a></div><div class="rounded-2xl p-6 mb-6" id="box-cta-desqualificado" style="background:linear-gradient(135deg,#1a0a0a,#0f0505);border:1px solid rgba(255,64,96,0.3);display:none"><p class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#aaa">Oportunidade Imediata:</p><h4 class="font-black text-base mb-3 leading-tight" style="color:#fff">Estancar a receita deixada na mesa</h4><p style="color:#e0e0e0;margin-bottom:1.2rem;font-size:.82rem;line-height:1.65">Sua operação pode estar deixando receita na mesa por conta de curiosos. O primeiro passo é blindar sua entrada com o Radar LST para receber os leads mastigados no seu WhatsApp.</p><a class="btn-action flex items-center justify-center gap-3 w-full py-4 rounded-2xl font-black text-sm uppercase tracking-wider" href="#" id="cta-vendedor-lst" target="_blank" style="text-decoration:none;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff!important">ATIVAR MEU FILTRO LST</a></div></div></div></div><div id="plugai-popup-aviso" style="display:none;position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:1rem;font-family:'Plus Jakarta Sans',sans-serif"><div style="background:#111;border:1.5px solid #0070F3;border-radius:16px;padding:1.5rem 1.25rem;max-width:320px;width:100%;text-align:center"><p style="color:#0070F3;font-size:.65rem;font-weight:900;text-transform:uppercase;letter-spacing:.15em;margin-bottom:.75rem">Índice Comercial Aprovado</p><div style="display:flex;align-items:center;justify-content:center;margin-bottom:.75rem"><div style="position:relative;display:inline-flex;align-items:center;justify-content:center"><svg width="140" height="140" style="transform:rotate(-90deg)"><circle cx="70" cy="70" r="60" fill="none" stroke="#1e1e1e" stroke-width="9"/><circle cx="70" cy="70" r="60" fill="none" id="plugai-modal-arc" stroke="#0070F3" stroke-dasharray="377" stroke-dashoffset="377" stroke-linecap="round" stroke-width="9"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span id="plugai-popup-score" style="font-size:2.4rem;font-weight:900;color:#0070F3;line-height:1">0</span><span style="font-size:.65rem;font-weight:900;color:rgba(0,112,243,0.6);letter-spacing:.1em">/ 100</span></div></div></div><div style="background:rgba(0,112,243,0.12);border:1px solid rgba(0,112,243,0.3);border-radius:8px;padding:.4rem .9rem;display:inline-block;margin-bottom:1rem"><span style="color:#3291ff;font-size:.72rem;font-weight:900">✅ Maturidade Validada</span></div><p style="color:#fff;font-size:.95rem;font-weight:800;line-height:1.4;margin-bottom:.5rem">Sua operação parece estar em um sólido caminho de crescimento.</p><p style="color:#ccc;font-size:.82rem;line-height:1.6;margin-bottom:1.2rem">Mas você ainda pode estar deixando receita na mesa. Fale conosco para ver como plugar nosso filtro no seu Link da Bio e turbinar as vendas trazendo leads já mastigados com menos esforço.</p><a id="plugai-popup-link" href="#" target="_blank" onclick="if(typeof redirectTimeout!=='undefined')clearTimeout(redirectTimeout);document.getElementById('plugai-popup-aviso').style.display='none';document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})" style="display:block;background:linear-gradient(135deg,#0070F3,#3291ff);color:#fff;font-weight:900;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;padding:1rem;border-radius:12px;text-decoration:none;margin-bottom:.75rem">💬 FALAR SOBRE QUALIFICAÇÃO</a><button onclick="if(typeof redirectTimeout!=='undefined')clearTimeout(redirectTimeout);document.getElementById('plugai-popup-aviso').style.display='none';document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})" style="background:none;border:none;color:#aaa;font-size:.75rem;cursor:pointer;font-family:inherit">Ver meu resultado completo ↓</button></div></div><div id="lst-popup-aviso" style="display:none;position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:1rem;font-family:'Plus Jakarta Sans',sans-serif"><div style="background:#111;border:1.5px solid #FF4060;border-radius:16px;padding:1.5rem 1.25rem;max-width:320px;width:100%;text-align:center"><p style="color:#FF4060;font-size:.65rem;font-weight:900;text-transform:uppercase;letter-spacing:.15em;margin-bottom:.75rem">Orientação Necessária</p><div style="display:flex;align-items:center;justify-content:center;margin-bottom:.75rem"><div style="position:relative;display:inline-flex;align-items:center;justify-content:center"><svg width="140" height="140" style="transform:rotate(-90deg)"><circle cx="70" cy="70" r="60" fill="none" stroke="#1e1e1e" stroke-width="9"/><circle cx="70" cy="70" r="60" fill="none" id="lst-modal-arc" stroke="#FF4060" stroke-dasharray="377" stroke-dashoffset="377" stroke-linecap="round" stroke-width="9"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span id="lst-popup-score" style="font-size:2.4rem;font-weight:900;color:#FF4060;line-height:1">0</span><span style="font-size:.65rem;font-weight:900;color:rgba(255,64,96,0.6);letter-spacing:.1em">/ 100</span></div></div></div><div style="background:rgba(255,64,96,0.12);border:1px solid rgba(255,64,96,0.3);border-radius:8px;padding:.4rem .9rem;display:inline-block;margin-bottom:1rem"><span style="color:#FF4060;font-size:.72rem;font-weight:900">🚨 Dinheiro na Mesa</span></div><p style="color:#fff;font-size:.95rem;font-weight:800;line-height:1.4;margin-bottom:.5rem">Sua operação pode estar deixando receita na mesa.</p><p style="color:#ccc;font-size:.82rem;line-height:1.6;margin-bottom:1.2rem">Você precisa parar de perder tempo com curiosos. Fale conosco agora para plugar um filtro no seu Link da Bio que entrega o lead mastigado e qualificado direto no seu WhatsApp.</p><a id="lst-popup-link" href="#" target="_blank" onclick="if(typeof redirectTimeout!=='undefined')clearTimeout(redirectTimeout);document.getElementById('lst-popup-aviso').style.display='none';document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})" style="display:block;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:900;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;padding:1rem;border-radius:12px;text-decoration:none;margin-bottom:.75rem">💬 ATIVAR MEU FILTRO LST</a><button onclick="if(typeof redirectTimeout!=='undefined')clearTimeout(redirectTimeout);document.getElementById('lst-popup-aviso').style.display='none';document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})" style="background:none;border:none;color:#aaa;font-size:.75rem;cursor:pointer;font-family:inherit">Ver meu resultado completo ↓</button></div></div><script>const WEBHOOK_URL_PLANILHA='https://script.google.com/macros/s/AKfycbxSdEbk6BAlNKWBIqxcGGIpphKbUgnzMs4TB2NclkDrbXCcwv4KI5oxhxizpsOgPuXJlQ/exec',SAVED_KEY='fnw_b2b_lead_last';let redirectTimeout,CIRCUMFERENCE=477,questions=[{pilar:"Atração & Canal",question:"Qual é a base da sua atração e qual é o canal principal de entrada de leads hoje?",options:[{txt:"Orgânico (conteúdo/indicações) direto no WhatsApp/Direct (Muitos curiosos, perda de tempo).",score:0},{txt:"Maioria tráfego pago para o WhatsApp. (Volume alto, mas o comercial sofre filtrando na mão).",score:5},{txt:"Tráfego pago/orgânico direcionado para um site ou formulário longo genérico. (Baixa conversão).",score:10},{txt:"Tráfego focado num Link da Bio com filtro automático que entrega o lead mastigado.",score:15}]},{pilar:"Gestão & Medição",question:"Quem opera o seu marketing e como vocês medem resultados em ciclos (curto, médio e longo prazo)?",options:[{txt:"Eu mesmo faço ou prefiro não medir ciclos complexos (busco apenas conversão imediata).",score:0},{txt:"Um conhecido/freelancer. Não sei exatamente como medir ou estruturar ciclos de escala.",score:5},{txt:"Uma agência externa focada apenas em cliques e métricas de vaidade, sem rastrear a qualificação.",score:10},{txt:"Time interno/agência especialista. Sem problemas, já medimos ciclos e o ROI de cada lead.",score:15}]},{pilar:"Posicionamento",question:"Como você avalia a clareza do posicionamento do seu negócio no mercado hoje?",options:[{txt:"Não temos posicionamento definido — seguimos o que o mercado pede.",score:0},{txt:"Confuso — temos dificuldade em explicar o que nos diferencia.",score:5},{txt:"Razoável — existe um posicionamento mas nem sempre é percebido.",score:10},{txt:"Muito claro — diferencial reconhecido em todos os pontos.",score:15}]},{pilar:"Conversão & Vendas",question:"Qual é, aproximadamente, a sua taxa de conversão de leads em clientes?",options:[{txt:"Não mensuro",score:0},{txt:"0 a 1%",score:2},{txt:"2 a 3%",score:6},{txt:"4 a 5%",score:10},{txt:"6 a 10%",score:12},{txt:"Acima de 10%",score:15}]},{pilar:"Retenção & Recorrência",question:"Como é a recorrência e retenção dos seus clientes atuais?",options:[{txt:"Não mensuramos retenção sistematicamente.",score:0},{txt:"Baixa — a maioria compra uma vez e não volta.",score:5},{txt:"Moderada — alguns renovam mas há churn relevante.",score:10},{txt:"Alta — clientes ficam e compram mais ao longo do tempo.",score:15}]},{pilar:"Rastreamento & CAC",question:"Você consegue rastrear com precisão a origem e o custo de cada cliente adquirido (CAC real)?",options:[{txt:"Não — não temos visibilidade sobre de onde vêm nossos clientes.",score:0},{txt:"Pouco — temos dados básicos mas sem precisão.",score:5},{txt:"Parcialmente — sabemos a origem mas não o custo exato.",score:10},{txt:"Sim — temos rastreamento completo (tags, CRM, etc).",score:15}]},{pilar:"Automação do Funil",question:"Qual é o nível de automação do seu funil comercial (captação, nutrição, follow-up)?",options:[{txt:"Nenhuma — tudo é feito manualmente.",score:0},{txt:"Baixo — dependemos muito de esforço manual e memória da equipe.",score:5},{txt:"Médio — algumas etapas automatizadas, outras ainda manuais.",score:10},{txt:"Alto — temos automações robustas em toda a jornada.",score:15}]},{pilar:"Escalabilidade",question:"Se você dobrasse a receita nos próximos 6 meses, sua estrutura atual conseguiria absorver?",options:[{txt:"Não — nossa operação atual já está no limite.",score:0},{txt:"Dificilmente — exigiria crescer muito em custo e equipe.",score:5},{txt:"Parcialmente — cresceríamos mas precisaríamos de ajustes.",score:10},{txt:"Sim — processos e tecnologia que escalam sem aumentar custo.",score:15}]},{pilar:"Foco Estratégico (80/20)",question:"Você tem clareza sobre quais 20% das ações geram 80% dos seus resultados hoje?",options:[{txt:"Não — temos dificuldade em priorizar estrategicamente.",score:0},{txt:"Pouco — ainda operamos no achismo e urgência do dia a dia.",score:5},{txt:"Em parte — temos intuição mas não dados concretos.",score:10},{txt:"Sim — identificamos e priorizamos sistematicamente.",score:15}]},{pilar:"Prontidão para Agir",question:"Se encontrarmos um modelo validado para estancar perdas e qualificar sua entrada, você estaria pronto para agir?",options:[{txt:"Apenas pesquisando opções por enquanto.",score:0},{txt:"Talvez, dependendo do investimento e do tempo de setup.",score:8},{txt:"Sim, quero resolver isso em 3 dias para blindar meu caixa.",score:15}]}],currentStep=0,userScores=[];function startQuiz(){currentStep=0;userScores=[];document.getElementById('screen-intro').classList.add('hidden');document.getElementById('screen-quiz').classList.remove('hidden');renderQuestion()}function renderQuestion(){let q=questions[currentStep],pct=Math.round((currentStep+1)/questions.length*100);document.getElementById('question-text').innerText=q.question;document.getElementById('pilar-name').innerText=q.pilar;document.getElementById('quiz-percent').innerText=pct+'%';document.getElementById('quiz-progress-bar').style.width=pct+'%';let container=document.getElementById('options-container');container.innerHTML='';q.options.forEach((opt,i)=>{let div=document.createElement('div');div.className='option-card p-4 md:p-5';div.style.fontSize='.88rem';div.innerText=opt.txt;if(userScores[currentStep]&&userScores[currentStep].index===i)div.classList.add('option-selected');div.onclick=()=>selectOption(i,opt.score);container.appendChild(div)});document.getElementById('btn-prev').style.visibility=currentStep===0?'hidden':'visible';document.getElementById('btn-next').disabled=userScores[currentStep]===undefined}function selectOption(i,score){userScores[currentStep]={index:i,score};renderQuestion();setTimeout(nextQuestion,350)}function nextQuestion(){if(currentStep<questions.length-1){currentStep++;renderQuestion()}else{document.getElementById('screen-quiz').classList.add('hidden');document.getElementById('screen-lead').classList.remove('hidden');loadSavedBar()}}function prevQuestion(){if(currentStep>0){currentStep--;renderQuestion()}}function loadSavedBar(){try{let saved=JSON.parse(localStorage.getItem(SAVED_KEY));if(saved)document.getElementById('autofill-bar').style.display='flex'}catch(e){}}function autofill(){try{let saved=JSON.parse(localStorage.getItem(SAVED_KEY));if(!saved)return;document.getElementById('input-nome').value=saved.nome||'';document.getElementById('input-academia').value=saved.empresa||'';document.getElementById('input-whatsapp').value=saved.whatsapp||'';if(saved.tipo)document.getElementById('input-tipo').value=saved.tipo}catch(e){}}function clearSaved(){localStorage.removeItem(SAVED_KEY);document.getElementById('autofill-bar').style.display='none'}function saveLeadLocally(nome,empresa,whatsapp,tipo){try{localStorage.setItem(SAVED_KEY,JSON.stringify({nome,empresa,whatsapp,tipo}))}catch(e){}}async function generateResult(e){e.preventDefault();let nome=document.getElementById('input-nome').value.trim(),empresa=document.getElementById('input-academia').value.trim(),whatsapp=document.getElementById('input-whatsapp').value.trim(),tipo=document.getElementById('input-tipo').value,ticket=parseFloat(document.getElementById('input-ticket').value)||0,volAtual=parseInt(document.getElementById('input-vol-atual').value)||0,volPleno=parseInt(document.getElementById('input-vol-pleno').value)||0;if(whatsapp.replace(/\D/g,'').length<10){alert('WhatsApp inválido. Digite com DDD, mínimo 10 dígitos.');return}saveLeadLocally(nome,empresa,whatsapp,tipo);document.getElementById('screen-lead').classList.add('hidden');document.getElementById('screen-loading').style.display='block';let rawScore=userScores.reduce((acc,cur)=>acc+cur.score,0),maxPossibleScore=questions.length*15,totalScore=Math.min(Math.round((rawScore/maxPossibleScore)*100),100),statusClassificacao=totalScore>=65?"Setup-FNW-Aprovado":"Oportunidade-Radar",ociosidade=volPleno-volAtual,dinheiroNaMesa=ociosidade>0?(ociosidade*ticket):0,granaPerdida=dinheiroNaMesa.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),endpointUrl=WEBHOOK_URL_PLANILHA+"?nome="+encodeURIComponent(nome)+"&whatsapp="+encodeURIComponent(whatsapp)+"&tipo="+encodeURIComponent(tipo)+"&volume="+encodeURIComponent(empresa)+"&score="+encodeURIComponent(totalScore)+"&classificacao="+encodeURIComponent(statusClassificacao)+"&origem="+encodeURIComponent("LST-FNW-B2B")+"&ticket="+encodeURIComponent(ticket)+"&ociosidade="+encodeURIComponent(ociosidade)+"&perdido="+encodeURIComponent(dinheiroNaMesa);fetch(endpointUrl,{method:'GET',mode:'no-cors'}).then(()=>console.log("🚀 Dados enviados para a planilha com sucesso!")).catch(err=>console.error("Erro no envio:",err));setTimeout(()=>{document.getElementById('screen-loading').style.display='none';document.getElementById('screen-result').classList.remove('hidden');document.getElementById('score-value').innerText='0';document.getElementById('score-circle').style.strokeDashoffset=CIRCUMFERENCE;animateScore(totalScore);let statusEl=document.getElementById('result-status'),summaryEl=document.getElementById('calc-summary'),primeiroNome=nome.split(' ')[0],htmlRaioX=`<p style="margin-bottom:1.5rem;font-size:0.95rem;color:#fff;line-height:1.6"><strong>${primeiroNome}</strong>, processamos os dados operacionais da <strong>${empresa}</strong>. Abaixo está o raio-x detalhado:</p><div style="display:flex;flex-direction:column;gap:1.2rem;margin-bottom:2rem;text-align:left">`;userScores.forEach((s,idx)=>{let q=questions[idx],opt=q.options[s.index],isAlerta=opt.score<=10,badge=isAlerta?`<span style="background:rgba(255,64,96,0.15);color:#FF4060;padding:3px 8px;border-radius:6px;font-size:0.65rem;font-weight:900;text-transform:uppercase;display:inline-block;margin-bottom:0.75rem">🚨 Gargalo Operacional</span>`:`<span style="background:rgba(37,211,102,0.15);color:#25d366;padding:3px 8px;border-radius:6px;font-size:0.65rem;font-weight:900;text-transform:uppercase;display:inline-block;margin-bottom:0.75rem">✅ Validado</span>`,comentario="";switch(idx){case 0:comentario=isAlerta?"Se os leads caem direto no WhatsApp sem filtro, o seu comercial joga tempo no lixo tentando descobrir quem tem dinheiro para comprar.":"Você já entende o poder do filtro. O próximo passo é aumentar a conversão de alto ticket.";break;case 1:comentario=isAlerta?"A ausência de medição de ciclos impede que a inteligência comercial da sua empresa refine a captação.":"Gestão analítica validada.";break;case 2:comentario=isAlerta?"O posicionamento fraco ou parcial faz você competir por preço, forçando o comercial a suar o dobro.":"Posicionamento claro é a primeira barreira contra curiosos.";break;case 3:comentario=isAlerta?"A conversão abaixo do ideal indica que você atrai o ICP errado ou o funil está furado.":"Conversão saudável. Foco total em escalar.";break;case 4:comentario=isAlerta?"Sem retenção, você vive da urgência de captar leads a todo custo.":"Retenção forte garante previsibilidade de caixa.";break;case 5:comentario=isAlerta?"Navegar sem rastreamento de origem é dar um tiro no escuro com o caixa do negócio.":"Rastreamento mapeado e validado.";break;case 6:comentario=isAlerta?"Operar no manual limita a escala. A inteligência comercial recupera perdas automaticamente.":"Máquina comercial em funcionamento.";break;case 7:comentario=isAlerta?"Se o seu custo operacional sobe junto com a receita, você não tem um negócio de escala.":"Modelo validado para volume qualificado.";break;case 8:comentario=isAlerta?"Falta de foco gasta energia com curiosos e tarefas que não giram o ponteiro do caixa.":"Priorização 80/20 validada.";break;case 9:comentario="O timing dita a velocidade em que você estanca a perda de leads na sua operação.";break;}htmlRaioX+=`<div style="background:rgba(255,255,255,0.04);border:1px solid #333;border-radius:12px;padding:1.25rem">${badge}<h5 style="color:var(--plug-gold);font-size:0.75rem;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem">${q.pilar}</h5><p style="color:#fff;font-size:0.88rem;margin-bottom:0.85rem;line-height:1.5"><em>"${opt.txt}"</em></p><div style="border-top:1px dashed #444;padding-top:0.85rem"><p style="color:#ccc;font-size:0.82rem;line-height:1.6"><strong>Diagnóstico FNW:</strong> ${comentario}</p></div></div>`});htmlRaioX+=`</div>`;let iconPonto='▪️',iconOla='👋',iconGrafico='📊',iconEmpresa='💼',iconDinheiro='💸',iconAlerta='🚨',respostasWhatsApp=userScores.map((s,idx)=>`${iconPonto} *${questions[idx].pilar}:*\n_${questions[idx].options[s.index].txt}_`).join('\n\n'),numeroWhatsAppOficial="5548999129069",baseMsg=`Olá! ${iconOla} Sou o(a) *${nome}* da *${empresa}* e concluí o Raio-X FNW.\n\n${iconGrafico} *Score:* ${totalScore}/100\n${iconEmpresa} *Setor:* ${tipo}\n\n*— 💰 MATEMÁTICA DO NEGÓCIO —*\n${iconDinheiro} *Ticket:* R$ ${ticket}\n📦 *Vol Atual:* ${volAtual} | *Cap. Plena:* ${volPleno}\n${iconAlerta} *Dinheiro na Mesa: ${granaPerdida} / mês*\n\n*— MEU RAIO-X —*\n\n${respostasWhatsApp}\n\n`,msgAlta=baseMsg+`Gostaria de ver como instalar o filtro do Link da Bio na minha operação para turbinar minhas vendas trazendo leads já mastigados.`,linkAlta=`https://api.whatsapp.com/send?phone=${numeroWhatsAppOficial}&text=${encodeURIComponent(msgAlta)}`,msgBaixa=baseMsg+`Gostaria de plugar o filtro de qualificação para blindar minha captação e parar de perder tempo atendendo curiosos.`,linkBaixa=`https://api.whatsapp.com/send?phone=${numeroWhatsAppOficial}&text=${encodeURIComponent(msgBaixa)}`;document.getElementById('cta-vendedor-qualificado').href=linkAlta;document.getElementById('cta-vendedor-lst').href=linkBaixa;document.getElementById('plugai-popup-link').href=linkAlta;document.getElementById('lst-popup-link').href=linkBaixa;if(totalScore>=65){document.getElementById('box-cta-qualificado').style.display='block';document.getElementById('box-cta-desqualificado').style.display='none';statusEl.innerHTML='⚡ NEGÓCIO QUALIFICADO PARA ESCALA';statusEl.style.cssText='padding:1rem;border-radius:14px;margin-bottom:1.25rem;text-align:center;font-weight:900;text-transform:uppercase;background:rgba(0,112,243,0.15);color:var(--plug-gold);border:1px solid rgba(0,112,243,0.3);';htmlRaioX+=`<div style="padding:1.25rem;background:rgba(0,112,243,0.05);border:1px solid rgba(0,112,243,0.3);border-radius:12px;text-align:left"><h4 style="color:var(--plug-gold);font-size:0.9rem;font-weight:900;margin-bottom:0.5rem;text-transform:uppercase">Veredito: Hora de Otimizar a Qualificação</h4><p style="color:#ccc;font-size:0.85rem;line-height:1.6">Sua operação parece estar em um sólido caminho de crescimento. Mas talvez você ainda esteja deixando receita na mesa. Nós podemos turbinar isso instalando o nosso Filtro LST no seu Link da Bio, trazendo apenas os leads qualificados e mastigados com muito menos esforço da sua equipe.</p></div>`;summaryEl.innerHTML=htmlRaioX;setTimeout(()=>{abrirModalConversao('plugai',linkAlta,totalScore)},300)}else{document.getElementById('box-cta-desqualificado').style.display='block';document.getElementById('box-cta-qualificado').style.display='none';statusEl.innerHTML='🚨 ALERTA DE EFICIÊNCIA COMERCIAL';statusEl.style.cssText='padding:1rem;border-radius:14px;margin-bottom:1.25rem;text-align:center;font-weight:900;text-transform:uppercase;background:rgba(255,64,96,0.15);color:#FF4060;border:1px solid rgba(255,64,96,0.3);';htmlRaioX+=`<div style="padding:1.25rem;background:rgba(255,64,96,0.05);border:1px solid rgba(255,64,96,0.3);border-radius:12px;text-align:left"><h4 style="color:#FF4060;font-size:0.9rem;font-weight:900;margin-bottom:0.5rem;text-transform:uppercase">Veredito: Estancar a Receita na Mesa</h4><p style="color:#ccc;font-size:0.85rem;line-height:1.6;margin-bottom:1rem">Sua operação pode estar deixando receita na mesa. Você está perdendo tempo e energia atendendo curiosos no WhatsApp. Sua prioridade imediata é plugar nosso Filtro LST na sua captação para focar apenas em pacientes prontos para comprar.</p></div>`;summaryEl.innerHTML=htmlRaioX;setTimeout(()=>{abrirModalConversao('lst',linkBaixa,totalScore)},300)}},1200)}function animateScore(target){let circle=document.getElementById('score-circle'),valueEl=document.getElementById('score-value'),start=performance.now();function update(now){let progress=Math.min((now-start)/1800,1),current=Math.floor(progress*target);valueEl.innerText=current;circle.style.strokeDashoffset=CIRCUMFERENCE-(progress*(target/100)*CIRCUMFERENCE);if(progress<1)requestAnimationFrame(update)}requestAnimationFrame(update)}function abrirModalConversao(tipo,url,pct){let modalId=tipo==='plugai'?'plugai-popup-aviso':'lst-popup-aviso',linkId=tipo==='plugai'?'plugai-popup-link':'lst-popup-link',scoreId=tipo==='plugai'?'plugai-popup-score':'lst-popup-score',arcId=tipo==='plugai'?'plugai-modal-arc':'lst-modal-arc';var av=document.getElementById(modalId);if(!av)return;av.style.display='flex';var a=document.getElementById(linkId);if(a)a.href=url;var sc=document.getElementById(scoreId),arc=document.getElementById(arcId),CIRC=377;if(sc&&arc){arc.style.strokeDashoffset=CIRC;sc.textContent='0';var cur=0,target=Math.round(pct),iv=setInterval(function(){cur+=2;if(cur>=target){cur=target;clearInterval(iv)}sc.textContent=cur;arc.style.strokeDashoffset=CIRC-(CIRC*(cur/100))},18)}redirectTimeout=setTimeout(function(){window.open(url,'_blank')},4000)}</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FNW Advisory — Inteligência Comercial Direta</title>
+<meta name="description" content="Somente leads qualificados. Separamos os curiosos dos pacientes prontos para comprar e entregamos mastigado no seu WhatsApp.">
+<meta name="robots" content="index, follow">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+@import "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap";
+
+:root {
+  --plug-black: #000000;
+  --plug-dark: #111111;
+  --plug-gold: #0070F3; 
+  --plug-gold-hover: #3291ff;
+  --plug-gray: #1e1e1e;
+  --plug-muted: #cccccc; 
+  --plug-white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--plug-black); color: var(--plug-white); min-height: 100vh; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+.card-main { box-shadow: 0 32px 80px rgba(0,0,0,0.9), 0 0 0 1px rgba(0, 112, 243, 0.15); }
+
+.btn-action {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--plug-gold) 0%, var(--plug-gold-hover) 100%);
+  border: none;
+  border-radius: 14px;
+  font-weight: 900;
+  transition: all .3s;
+  color: #ffffff !important;
+}
+.btn-action:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 112, 243, 0.35);
+}
+.btn-action:disabled { cursor: not-allowed; background: #222; transform: none; color: #aaaaaa !important; }
+
+.option-card {
+  cursor: pointer;
+  color: #e0e0e0; 
+  background: #161616;
+  border: 1.5px solid #2a2a2a;
+  border-radius: 14px;
+  font-weight: 500;
+  transition: all .2s;
+}
+.option-card:hover {
+  color: #ffffff;
+  background: rgba(0, 112, 243, 0.06);
+  border-color: var(--plug-gold);
+  transform: translateX(4px);
+}
+.option-selected {
+  color: #ffffff !important;
+  background: rgba(0, 112, 243, 0.12) !important;
+  border-color: var(--plug-gold) !important;
+}
+
+.progress-bar { background: linear-gradient(90deg, var(--plug-gold), #79b8ff); transition: width .7s cubic-bezier(.4,0,.2,1); }
+
+input, select {
+  color: var(--plug-white);
+  background: #161616;
+  border: 1.5px solid #2a2a2a;
+  border-radius: 12px;
+  outline: none;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .95rem;
+  transition: border-color .2s;
+}
+input:focus, select:focus { border-color: var(--plug-gold); }
+input::placeholder { color: #aaaaaa; } 
+select option { background: #161616; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp { 0% { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: .4s both fadeUp; }
+</style>
+</head>
+
+<body class="flex items-start justify-center min-h-screen">
+<div class="w-full" style="max-width:560px">
+<div class="card-main rounded-[2rem] overflow-hidden" style="background:#111">
+  
+  <div class="flex justify-between items-center px-6 py-5" style="background:#0a0a0a;border-bottom:1px solid #1e1e1e">
+    <div class="flex items-center gap-3">
+      <h2 style="font-weight:900; font-size:1.2rem; color:#ffffff; letter-spacing: -0.05em;">FNW<span style="color:var(--plug-gold);">Advisory</span></h2>
+    </div>
+  </div>
+
+  <div class="relative overflow-hidden" style="background:#0a0a0a;padding:2rem 1.5rem 1.5rem">
+    <div class="relative z-10">
+      <h1 style="text-transform:uppercase;letter-spacing:-.02em;color:#ffffff;margin-bottom:.3rem;font-size:clamp(1.1rem,4vw,1.6rem);font-weight:900;line-height:1.2">SOMENTE LEADS QUALIFICADOS: DO LINK DA BIO DIRETO NO SEU WHATSAPP.</h1>
+    </div>
+  </div>
+
+  <div class="fade-up" id="screen-intro" style="background:#111;padding:1.5rem">
+    <p style="color:#cccccc;margin-bottom:.75rem;font-size:.88rem;line-height:1.7">Nós separamos os curiosos dos clientes prontos para comprar, e os entregamos <strong>mastigados</strong> para a sua equipe.</p>
+    <p style="color:#cccccc;margin-bottom:1.8rem;font-size:.88rem;line-height:1.7">Isso é inteligência comercial pura e direta. Responda a este raio-x em menos de 3 minutos, experimente nossa tecnologia e veja os resultados aparecerem em <strong>3 dias</strong>.</p>
+    
+    <div class="flex flex-col gap-3 mb-6">
+      <div class="flex items-center gap-4 p-4 rounded-2xl" style="background:#1a1a1a;border:1px solid #2a2a2a"><span style="flex-shrink:0;font-size:1.3rem">🎯</span><span style="color:#ffffff;font-size:.88rem;font-weight:600">Filtro Anticuriosos</span></div>
+      <div class="flex items-center gap-4 p-4 rounded-2xl" style="background:#1a1a1a;border:1px solid #2a2a2a"><span style="flex-shrink:0;font-size:1.3rem">⚡</span><span style="color:#ffffff;font-size:.88rem;font-weight:600">Raio-X Imediato no WhatsApp</span></div>
+    </div>
+    
+    <button class="w-full py-5 btn-action text-base shadow-xl flex items-center justify-center gap-2" id="btn-iniciar" onclick="startQuiz()" style="font-size:1rem">EXPERIMENTAR FILTRO AGORA ›</button>
+  </div>
+
+  <div class="hidden p-8" id="screen-quiz">
+    <div class="mb-7">
+      <div class="flex justify-between items-end mb-2">
+        <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg" id="pilar-name" style="color:var(--plug-gold);background:rgba(0, 112, 243, 0.1)">Estratégia</span>
+        <span class="text-sm font-bold" id="quiz-percent" style="color:var(--plug-gold);opacity:.6">0%</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full" style="background:#1e1e1e">
+        <div class="progress-bar h-full rounded-full" id="quiz-progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+    <h3 class="text-xl font-bold mb-7 leading-snug" id="question-text" style="color:#ffffff"></h3>
+    <div class="flex flex-col gap-3" id="options-container"></div>
+
+    <div class="mt-8 flex items-center justify-between">
+      <button class="text-sm font-bold uppercase tracking-wider transition-colors invisible flex items-center gap-2" style="color:#cccccc;cursor:pointer;background:0 0;border:none" id="btn-prev" onclick="prevQuestion()">
+        <svg viewBox="0 0 24 24" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" width="16"><path d="m15 18-6-6 6-6"/></svg> Voltar
+      </button>
+      <button class="px-10 py-3.5 btn-action text-sm" disabled id="btn-next" onclick="nextQuestion()">PRÓXIMA →</button>
+    </div>
+  </div>
+
+  <div class="hidden p-8 text-center" id="screen-lead">
+    <div class="mb-7">
+      <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl" style="background:rgba(0, 112, 243,0.1);border:1px solid rgba(0, 112, 243,0.2)">🔐</div>
+      <h2 class="text-xl font-black uppercase tracking-tight mb-2" style="color:#ffffff">Diagnóstico Processado</h2>
+      <div class="h-0.5 w-12 mx-auto my-4 rounded-full" style="background:var(--plug-gold)"></div>
+      <p style="color:#cccccc;font-size:.88rem;line-height:1.7">Informe seus dados para liberar a arquitetura do seu <strong>Score de Maturidade</strong> completo.</p>
+    </div>
+
+    <form class="flex flex-col gap-4 text-left" autocomplete="off" id="lead-form" onsubmit="generateResult(event)">
+      
+      <div id="autofill-bar" style="background:rgba(0, 112, 243, 0.1);border:1px solid rgba(0, 112, 243, 0.3);border-radius:10px;justify-content:space-between;align-items:center;gap:.75rem;padding:.65rem 1rem;display:none;">
+        <span style="color:var(--plug-gold);font-size:.75rem;font-weight:700">⚡ Último preenchimento salvo</span>
+        <div style="gap:.5rem;display:flex;">
+          <button type="button" onclick="autofill()" style="color:#ffffff;cursor:pointer;background:var(--plug-gold);border:none;border-radius:8px;padding:.35rem .85rem;font-family:inherit;font-size:.72rem;font-weight:900">Usar</button>
+          <button type="button" onclick="clearSaved()" style="color:#cccccc;cursor:pointer;background:transparent;border:1px solid #444;border-radius:8px;padding:.35rem .7rem;font-family:inherit;font-size:.72rem;font-weight:700">Limpar</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaaaaa">Seu nome</label>
+        <input placeholder="Ex: João Silva" autocomplete="off" id="input-nome" required>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaaaaa">Nome da Empresa</label>
+        <input placeholder="Ex: Acme Corp" autocomplete="off" id="input-academia" required>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaaaaa">WhatsApp com DDD</label>
+        <input placeholder="11 99999-9999" autocomplete="off" id="input-whatsapp" required type="tel">
+      </div>
+      
+      <div>
+        <label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaaaaa">Tipo de Negócio</label>
+        <select autocomplete="off" id="input-tipo" required>
+          <option disabled selected value="">Selecione</option>
+          <option value="Agência / Marketing Digital">Agência / Marketing Digital</option>
+          <option value="Consultoria / Assessoria">Consultoria / Assessoria</option>
+          <option value="SaaS / Tecnologia">SaaS / Tecnologia</option>
+          <option value="Clínica / Saúde">Clínica / Saúde (Ex: HOF)</option>
+          <option value="E-commerce / Varejo">E-commerce / Varejo</option>
+          <option value="Serviços B2B">Serviços B2B</option>
+          <option value="Infoprodutos / Educação">Infoprodutos / Educação</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaaaaa">Ticket Médio (R$)</label>
+        <input type="number" placeholder="Qual o valor médio da sua venda (Ex: 1500)" autocomplete="off" id="input-ticket" required>
+      </div>
+      <div class="flex gap-4">
+        <div class="flex-1">
+          <label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaaaaa">Vendas/Mês (Atual)</label>
+          <input type="number" placeholder="Ex: 20" autocomplete="off" id="input-vol-atual" required>
+        </div>
+        <div class="flex-1">
+          <label class="block text-[10px] font-black uppercase tracking-widest mb-2 ml-1" style="color:#aaaaaa">Capacidade Plena</label>
+          <input type="number" placeholder="Ex: 50" autocomplete="off" id="input-vol-pleno" required>
+        </div>
+      </div>
+      
+      <button class="w-full py-5 btn-action text-base mt-2 shadow-xl">VER MEU DIAGNÓSTICO →</button>
+    </form>
+  </div>
+
+  <div style="text-align:center;padding:3.5rem 2rem;display:none" id="screen-loading">
+    <div style="border:3px solid #2a2a2a;border-top-color:var(--plug-gold);border-radius:50%;width:52px;height:52px;margin:0 auto 1.5rem;animation:.9s linear infinite spin"></div>
+    <p style="color:var(--plug-gold);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;font-weight:900">Processando Inteligência Comercial...</p>
+  </div>
+
+  <div class="hidden p-8" id="screen-result">
+    <div class="text-center mb-6">
+      <p class="text-[10px] font-black uppercase tracking-[.2em] mb-5" style="color:#cccccc">Índice de Qualificação B2B</p>
+      <div class="relative inline-flex items-center justify-center">
+        <svg class="w-44 h-44" style="transform:rotate(-90deg)">
+          <defs>
+            <linearGradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+              <stop id="grad-stop-1" offset="0%" style="stop-color:#0070F3"/>
+              <stop id="grad-stop-2" offset="100%" style="stop-color:#0070F3"/>
+            </linearGradient>
+          </defs>
+          <circle cx="88" cy="88" fill="none" r="76" stroke="#1e1e1e" stroke-width="10"/>
+          <circle cx="88" cy="88" fill="none" id="score-circle" r="76" stroke="url(#gradient)" stroke-dasharray="477" stroke-dashoffset="477" stroke-linecap="round" stroke-width="10"/>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span class="text-5xl font-black" id="score-value" style="color:var(--plug-gold)">0</span>
+          <span class="text-[9px] font-black uppercase tracking-[.15em] mt-1" style="color:var(--plug-gold);opacity:.6">Score / 100</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-5 p-4 rounded-2xl text-center font-black uppercase tracking-tight text-base" id="result-status"></div>
+
+    <div class="rounded-2xl p-6 mb-6" style="background:#0a0a0a;border:1px solid #222; margin-bottom: 2rem;">
+      <h4 class="font-black text-[10px] uppercase tracking-widest mb-3 pb-2" style="color:var(--plug-gold);border-bottom:1px solid #1e1e1e">Raio-X Comercial</h4>
+      <div id="calc-summary" style="color:#cccccc;font-size:.88rem;line-height:1.75"></div>
+    </div>
+
+    <div class="rounded-2xl p-6 mb-6" id="box-cta-qualificado" style="background:linear-gradient(135deg,#0a1526,#050a14);border:1px solid rgba(0,112,243,0.3);display:none;">
+      <p class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#aaaaaa">Próximo Passo:</p>
+      <h4 class="font-black text-base mb-2 leading-tight" style="color:#ffffff">Turbinar sua Eficiência Comercial</h4>
+      <p style="color:#cccccc;margin-bottom:1.2rem;font-size:.82rem;line-height:1.65">Sua operação parece estar em um sólido caminho de crescimento. Talvez você esteja deixando receita na mesa e nós podemos turbinar isso trazendo mais leads mastigados com menos esforço.</p>
+      <a class="btn-action flex items-center justify-center gap-3 w-full py-4 rounded-2xl font-black text-sm uppercase tracking-wider" href="#" id="cta-vendedor-qualificado" target="_blank" style="text-decoration:none">
+        FALAR SOBRE QUALIFICAÇÃO
+      </a>
+    </div>
+
+    <div class="rounded-2xl p-6 mb-6" id="box-cta-desqualificado" style="background:linear-gradient(135deg,#1a0a0a,#0f0505);border:1px solid rgba(255,64,96,0.3);display:none;">
+      <p class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#aaaaaa">Oportunidade Imediata:</p>
+      <h4 class="font-black text-base mb-3 leading-tight" style="color:#ffffff">Estancar a receita deixada na mesa</h4>
+      <p style="color:#e0e0e0;margin-bottom:1.2rem;font-size:.82rem;line-height:1.65">Sua operação pode estar deixando receita na mesa por conta de curiosos. O primeiro passo é blindar sua entrada com o Radar LST para receber os leads mastigados no seu WhatsApp.</p>
+      <a class="btn-action flex items-center justify-center gap-3 w-full py-4 rounded-2xl font-black text-sm uppercase tracking-wider" href="#" id="cta-vendedor-lst" target="_blank" style="text-decoration:none; background:linear-gradient(135deg,#25d366,#128c7e); color:#ffffff !important;">
+        ATIVAR MEU FILTRO LST
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="plugai-popup-aviso" style="display:none;position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:1rem;font-family:'Plus Jakarta Sans',sans-serif">
+<div style="background:#111;border:1.5px solid #0070F3;border-radius:16px;padding:1.5rem 1.25rem;max-width:320px;width:100%;text-align:center">
+  <p style="color:#0070F3;font-size:.65rem;font-weight:900;text-transform:uppercase;letter-spacing:.15em;margin-bottom:.75rem">Índice Comercial Aprovado</p>
+  <div style="display:flex;align-items:center;justify-content:center;margin-bottom:.75rem">
+    <div style="position:relative;display:inline-flex;align-items:center;justify-content:center">
+      <svg width="140" height="140" style="transform:rotate(-90deg)">
+        <circle cx="70" cy="70" r="60" fill="none" stroke="#1e1e1e" stroke-width="9"/>
+        <circle cx="70" cy="70" r="60" fill="none" id="plugai-modal-arc" stroke="#0070F3" stroke-dasharray="377" stroke-dashoffset="377" stroke-linecap="round" stroke-width="9"/>
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <span id="plugai-popup-score" style="font-size:2.4rem;font-weight:900;color:#0070F3;line-height:1">0</span>
+        <span style="font-size:.65rem;font-weight:900;color:rgba(0,112,243,0.6);letter-spacing:.1em">/ 100</span>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(0,112,243,0.12);border:1px solid rgba(0,112,243,0.3);border-radius:8px;padding:.4rem .9rem;display:inline-block;margin-bottom:1rem">
+    <span style="color:#3291ff;font-size:.72rem;font-weight:900">✅ Maturidade Validada</span>
+  </div>
+  <p style="color:#ffffff;font-size:.95rem;font-weight:800;line-height:1.4;margin-bottom:.5rem">Sua operação parece estar em um sólido caminho de crescimento.</p>
+  <p style="color:#cccccc;font-size:.82rem;line-height:1.6;margin-bottom:1.2rem">Mas você ainda pode estar deixando receita na mesa. Fale conosco para ver como plugar nosso filtro no seu Link da Bio e turbinar as vendas trazendo leads já mastigados com menos esforço.</p>
+  
+  <a id="plugai-popup-link" href="#" target="_blank" onclick="if(typeof redirectTimeout !== 'undefined') clearTimeout(redirectTimeout); document.getElementById('plugai-popup-aviso').style.display='none'; document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})" style="display:block;background:linear-gradient(135deg,#0070F3,#3291ff);color:#ffffff;font-weight:900;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;padding:1rem;border-radius:12px;text-decoration:none;margin-bottom:.75rem">💬 FALAR SOBRE QUALIFICAÇÃO</a>
+  
+  <button onclick="if(typeof redirectTimeout !== 'undefined') clearTimeout(redirectTimeout); document.getElementById('plugai-popup-aviso').style.display='none'; document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})" style="background:none;border:none;color:#aaaaaa;font-size:.75rem;cursor:pointer;font-family:inherit">Ver meu resultado completo ↓</button>
+</div>
+</div>
+
+<div id="lst-popup-aviso" style="display:none;position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:1rem;font-family:'Plus Jakarta Sans',sans-serif">
+<div style="background:#111;border:1.5px solid #FF4060;border-radius:16px;padding:1.5rem 1.25rem;max-width:320px;width:100%;text-align:center">
+  <p style="color:#FF4060;font-size:.65rem;font-weight:900;text-transform:uppercase;letter-spacing:.15em;margin-bottom:.75rem">Orientação Necessária</p>
+  <div style="display:flex;align-items:center;justify-content:center;margin-bottom:.75rem">
+    <div style="position:relative;display:inline-flex;align-items:center;justify-content:center">
+      <svg width="140" height="140" style="transform:rotate(-90deg)">
+        <circle cx="70" cy="70" r="60" fill="none" stroke="#1e1e1e" stroke-width="9"/>
+        <circle cx="70" cy="70" r="60" fill="none" id="lst-modal-arc" stroke="#FF4060" stroke-dasharray="377" stroke-dashoffset="377" stroke-linecap="round" stroke-width="9"/>
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <span id="lst-popup-score" style="font-size:2.4rem;font-weight:900;color:#FF4060;line-height:1">0</span>
+        <span style="font-size:.65rem;font-weight:900;color:rgba(255,64,96,0.6);letter-spacing:.1em">/ 100</span>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(255,64,96,0.12);border:1px solid rgba(255,64,96,0.3);border-radius:8px;padding:.4rem .9rem;display:inline-block;margin-bottom:1rem">
+    <span style="color:#FF4060;font-size:.72rem;font-weight:900">🚨 Dinheiro na Mesa</span>
+  </div>
+  <p style="color:#ffffff;font-size:.95rem;font-weight:800;line-height:1.4;margin-bottom:.5rem">Sua operação pode estar deixando receita na mesa.</p>
+  <p style="color:#cccccc;font-size:.82rem;line-height:1.6;margin-bottom:1.2rem">Você precisa parar de perder tempo com curiosos. Fale conosco agora para plugar um filtro no seu Link da Bio que entrega o lead mastigado e qualificado direto no seu WhatsApp.</p>
+  
+  <a id="lst-popup-link" href="#" target="_blank" onclick="if(typeof redirectTimeout !== 'undefined') clearTimeout(redirectTimeout); document.getElementById('lst-popup-aviso').style.display='none'; document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})" style="display:block;background:linear-gradient(135deg,#25d366,#128c7e);color:#ffffff;font-weight:900;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;padding:1rem;border-radius:12px;text-decoration:none;margin-bottom:.75rem">💬 ATIVAR MEU FILTRO LST</a>
+  
+  <button onclick="if(typeof redirectTimeout !== 'undefined') clearTimeout(redirectTimeout); document.getElementById('lst-popup-aviso').style.display='none'; document.getElementById('screen-result').scrollIntoView({behavior:'smooth'})" style="background:none;border:none;color:#aaaaaa;font-size:.75rem;cursor:pointer;font-family:inherit">Ver meu resultado completo ↓</button>
+</div>
+</div>
+
+<script>
+const WEBHOOK_URL_PLANILHA = 'https://script.google.com/macros/s/AKfycbxSdEbk6BAlNKWBIqxcGGIpphKbUgnzMs4TB2NclkDrbXCcwv4KI5oxhxizpsOgPuXJlQ/exec'; 
+const SAVED_KEY = 'fnw_b2b_lead_last';
+let redirectTimeout; 
+
+const CIRCUMFERENCE = 477;
+
+const questions = [
+  {
+    pilar: "Atração & Canal",
+    question: "Qual é a base da sua atração e qual é o canal principal de entrada de leads hoje?",
+    options: [
+      { txt: "Orgânico (conteúdo/indicações) direto no WhatsApp/Direct (Muitos curiosos, perda de tempo).", score: 0 },
+      { txt: "Maioria tráfego pago para o WhatsApp. (Volume alto, mas o comercial sofre filtrando na mão).", score: 5 },
+      { txt: "Tráfego pago/orgânico direcionado para um site ou formulário longo genérico. (Baixa conversão).", score: 10 },
+      { txt: "Tráfego focado num Link da Bio com filtro automático que entrega o lead mastigado.", score: 15 }
+    ]
+  },
+  {
+    pilar: "Gestão & Medição",
+    question: "Quem opera o seu marketing e como vocês medem resultados em ciclos (curto, médio e longo prazo)?",
+    options: [
+      { txt: "Eu mesmo faço ou prefiro não medir ciclos complexos (busco apenas conversão imediata).", score: 0 },
+      { txt: "Um conhecido/freelancer. Não sei exatamente como medir ou estruturar ciclos de escala.", score: 5 },
+      { txt: "Uma agência externa focada apenas em cliques e métricas de vaidade, sem rastrear a qualificação.", score: 10 },
+      { txt: "Time interno/agência especialista. Sem problemas, já medimos ciclos e o ROI de cada lead.", score: 15 }
+    ]
+  },
+  {
+    pilar: "Posicionamento",
+    question: "Como você avalia a clareza do posicionamento do seu negócio no mercado hoje?",
+    options: [
+      { txt: "Não temos posicionamento definido — seguimos o que o mercado pede.", score: 0 },
+      { txt: "Confuso — temos dificuldade em explicar o que nos diferencia.", score: 5 },
+      { txt: "Razoável — existe um posicionamento mas nem sempre é percebido.", score: 10 },
+      { txt: "Muito claro — diferencial reconhecido em todos os pontos.", score: 15 }
+    ]
+  },
+  {
+    pilar: "Conversão & Vendas",
+    question: "Qual é, aproximadamente, a sua taxa de conversão de leads em clientes?",
+    options: [
+      { txt: "Não mensuro", score: 0 },
+      { txt: "0 a 1%", score: 2 },
+      { txt: "2 a 3%", score: 6 },
+      { txt: "4 a 5%", score: 10 },
+      { txt: "6 a 10%", score: 12 },
+      { txt: "Acima de 10%", score: 15 }
+    ]
+  },
+  {
+    pilar: "Retenção & Recorrência",
+    question: "Como é a recorrência e retenção dos seus clientes atuais?",
+    options: [
+      { txt: "Não mensuramos retenção sistematicamente.", score: 0 },
+      { txt: "Baixa — a maioria compra uma vez e não volta.", score: 5 },
+      { txt: "Moderada — alguns renovam mas há churn relevante.", score: 10 },
+      { txt: "Alta — clientes ficam e compram mais ao longo do tempo.", score: 15 }
+    ]
+  },
+  {
+    pilar: "Rastreamento & CAC",
+    question: "Você consegue rastrear com precisão a origem e o custo de cada cliente adquirido (CAC real)?",
+    options: [
+      { txt: "Não — não temos visibilidade sobre de onde vêm nossos clientes.", score: 0 },
+      { txt: "Pouco — temos dados básicos mas sem precisão.", score: 5 },
+      { txt: "Parcialmente — sabemos a origem mas não o custo exato.", score: 10 },
+      { txt: "Sim — temos rastreamento completo (tags, CRM, etc).", score: 15 }
+    ]
+  },
+  {
+    pilar: "Automação do Funil",
+    question: "Qual é o nível de automação do seu funil comercial (captação, nutrição, follow-up)?",
+    options: [
+      { txt: "Nenhuma — tudo é feito manualmente.", score: 0 },
+      { txt: "Baixo — dependemos muito de esforço manual e memória da equipe.", score: 5 },
+      { txt: "Médio — algumas etapas automatizadas, outras ainda manuais.", score: 10 },
+      { txt: "Alto — temos automações robustas em toda a jornada.", score: 15 }
+    ]
+  },
+  {
+    pilar: "Escalabilidade",
+    question: "Se você dobrasse a receita nos próximos 6 meses, sua estrutura atual conseguiria absorver?",
+    options: [
+      { txt: "Não — nossa operação atual já está no limite.", score: 0 },
+      { txt: "Dificilmente — exigiria crescer muito em custo e equipe.", score: 5 },
+      { txt: "Parcialmente — cresceríamos mas precisaríamos de ajustes.", score: 10 },
+      { txt: "Sim — processos e tecnologia que escalam sem aumentar custo.", score: 15 }
+    ]
+  },
+  {
+    pilar: "Foco Estratégico (80/20)",
+    question: "Você tem clareza sobre quais 20% das ações geram 80% dos seus resultados hoje?",
+    options: [
+      { txt: "Não — temos dificuldade em priorizar estrategicamente.", score: 0 },
+      { txt: "Pouco — ainda operamos no achismo e urgência do dia a dia.", score: 5 },
+      { txt: "Em parte — temos intuição mas não dados concretos.", score: 10 },
+      { txt: "Sim — identificamos e priorizamos sistematicamente.", score: 15 }
+    ]
+  },
+  {
+    pilar: "Prontidão para Agir",
+    question: "Se encontrarmos um modelo validado para estancar perdas e qualificar sua entrada, você estaria pronto para agir?",
+    options: [
+      { txt: "Apenas pesquisando opções por enquanto.", score: 0 },
+      { txt: "Talvez, dependendo do investimento e do tempo de setup.", score: 8 },
+      { txt: "Sim, quero resolver isso em 3 dias para blindar meu caixa.", score: 15 }
+    ]
+  }
+];
+
+let currentStep = 0, userScores = [];
+
+function startQuiz() {
+  currentStep = 0;
+  userScores = [];
+  document.getElementById('screen-intro').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  let q = questions[currentStep], pct = Math.round((currentStep + 1) / questions.length * 100);
+  document.getElementById('question-text').innerText = q.question;
+  document.getElementById('pilar-name').innerText = q.pilar;
+  document.getElementById('quiz-percent').innerText = pct + '%';
+  document.getElementById('quiz-progress-bar').style.width = pct + '%';
+  
+  let container = document.getElementById('options-container');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    let div = document.createElement('div');
+    div.className = 'option-card p-4 md:p-5';
+    div.style.fontSize = '.88rem';
+    div.innerText = opt.txt;
+    if (userScores[currentStep] && userScores[currentStep].index === i) div.classList.add('option-selected');
+    div.onclick = () => selectOption(i, opt.score);
+    container.appendChild(div);
+  });
+  document.getElementById('btn-prev').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').disabled = userScores[currentStep] === undefined;
+}
+
+function selectOption(i, score) {
+  userScores[currentStep] = { index: i, score };
+  renderQuestion();
+  setTimeout(nextQuestion, 350);
+}
+
+function nextQuestion() {
+  if (currentStep < questions.length - 1) {
+    currentStep++;
+    renderQuestion();
+  } else {
+    document.getElementById('screen-quiz').classList.add('hidden');
+    document.getElementById('screen-lead').classList.remove('hidden');
+    loadSavedBar();
+  }
+}
+
+function prevQuestion() {
+  if (currentStep > 0) {
+    currentStep--;
+    renderQuestion();
+  }
+}
+
+function loadSavedBar() {
+  try {
+    let saved = JSON.parse(localStorage.getItem(SAVED_KEY));
+    if(saved) document.getElementById('autofill-bar').style.display = 'flex';
+  } catch(e) {}
+}
+
+function autofill() {
+  try {
+    let saved = JSON.parse(localStorage.getItem(SAVED_KEY));
+    if(!saved) return;
+    document.getElementById('input-nome').value = saved.nome || '';
+    document.getElementById('input-academia').value = saved.empresa || '';
+    document.getElementById('input-whatsapp').value = saved.whatsapp || '';
+    if(saved.tipo) document.getElementById('input-tipo').value = saved.tipo;
+  } catch(e) {}
+}
+
+function clearSaved() {
+  localStorage.removeItem(SAVED_KEY);
+  document.getElementById('autofill-bar').style.display = 'none';
+}
+
+function saveLeadLocally(nome, empresa, whatsapp, tipo) {
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify({ nome, empresa, whatsapp, tipo }));
+  } catch(e) {}
+}
+
+async function generateResult(e) {
+  e.preventDefault();
+  let nome = document.getElementById('input-nome').value.trim();
+  let empresa = document.getElementById('input-academia').value.trim();
+  let whatsapp = document.getElementById('input-whatsapp').value.trim();
+  let tipo = document.getElementById('input-tipo').value;
+
+  let ticket = parseFloat(document.getElementById('input-ticket').value) || 0;
+  let volAtual = parseInt(document.getElementById('input-vol-atual').value) || 0;
+  let volPleno = parseInt(document.getElementById('input-vol-pleno').value) || 0;
+
+  if (whatsapp.replace(/\D/g, '').length < 10) {
+    alert('WhatsApp inválido. Digite com DDD, mínimo 10 dígitos.');
+    return;
+  }
+
+  saveLeadLocally(nome, empresa, whatsapp, tipo);
+
+  document.getElementById('screen-lead').classList.add('hidden');
+  document.getElementById('screen-loading').style.display = 'block';
+
+  let rawScore = userScores.reduce((acc, cur) => acc + cur.score, 0);
+  let maxPossibleScore = questions.length * 15; 
+  let totalScore = Math.min(Math.round((rawScore / maxPossibleScore) * 100), 100);
+
+  let statusClassificacao = totalScore >= 65 ? "Setup-FNW-Aprovado" : "Oportunidade-Radar";
+
+  let ociosidade = volPleno - volAtual;
+  let dinheiroNaMesa = ociosidade > 0 ? (ociosidade * ticket) : 0;
+  let granaPerdida = dinheiroNaMesa.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  let endpointUrl = WEBHOOK_URL_PLANILHA + 
+    "?nome=" + encodeURIComponent(nome) + 
+    "&whatsapp=" + encodeURIComponent(whatsapp) + 
+    "&tipo=" + encodeURIComponent(tipo) +   
+    "&volume=" + encodeURIComponent(empresa) +   
+    "&score=" + encodeURIComponent(totalScore) + 
+    "&classificacao=" + encodeURIComponent(statusClassificacao) + 
+    "&origem=" + encodeURIComponent("LST-FNW-B2B") + 
+    "&ticket=" + encodeURIComponent(ticket) + 
+    "&ociosidade=" + encodeURIComponent(ociosidade) +
+    "&perdido=" + encodeURIComponent(dinheiroNaMesa);
+
+  fetch(endpointUrl, { method: 'GET', mode: 'no-cors' })
+    .then(() => console.log("🚀 Dados enviados para a planilha com sucesso!"))
+    .catch(err => console.error("Erro no envio:", err));
+
+  setTimeout(() => {
+    document.getElementById('screen-loading').style.display = 'none';
+    document.getElementById('screen-result').classList.remove('hidden');
+    
+    document.getElementById('score-value').innerText = '0';
+    document.getElementById('score-circle').style.strokeDashoffset = CIRCUMFERENCE;
+
+    animateScore(totalScore);
+
+    let statusEl = document.getElementById('result-status');
+    let summaryEl = document.getElementById('calc-summary');
+    let primeiroNome = nome.split(' ')[0];
+
+    let htmlRaioX = `<p style="margin-bottom:1.5rem; font-size:0.95rem; color:#ffffff; line-height: 1.6;"><strong>${primeiroNome}</strong>, processamos os dados operacionais da <strong>${empresa}</strong>. Abaixo está o raio-x detalhado:</p>`;
+    htmlRaioX += `<div style="display:flex; flex-direction:column; gap:1.2rem; margin-bottom: 2rem; text-align: left;">`;
+
+    userScores.forEach((s, idx) => {
+      let q = questions[idx];
+      let opt = q.options[s.index];
+      
+      let isAlerta = opt.score <= 10;
+      
+      let badge = isAlerta 
+        ? `<span style="background:rgba(255,64,96,0.15); color:#FF4060; padding:3px 8px; border-radius:6px; font-size:0.65rem; font-weight:900; text-transform:uppercase; display:inline-block; margin-bottom: 0.75rem;">🚨 Gargalo Operacional</span>` 
+        : `<span style="background:rgba(37,211,102,0.15); color:#25d366; padding:3px 8px; border-radius:6px; font-size:0.65rem; font-weight:900; text-transform:uppercase; display:inline-block; margin-bottom: 0.75rem;">✅ Validado</span>`;
+
+      let comentario = "";
+      switch(idx) {
+        case 0: comentario = isAlerta ? "Se os leads caem direto no WhatsApp sem filtro, o seu comercial joga tempo no lixo tentando descobrir quem tem dinheiro para comprar." : "Você já entende o poder do filtro. O próximo passo é aumentar a conversão de alto ticket."; break;
+        case 1: comentario = isAlerta ? "A ausência de medição de ciclos impede que a inteligência comercial da sua empresa refine a captação." : "Gestão analítica validada."; break;
+        case 2: comentario = isAlerta ? "O posicionamento fraco ou parcial faz você competir por preço, forçando o comercial a suar o dobro." : "Posicionamento claro é a primeira barreira contra curiosos."; break;
+        case 3: comentario = isAlerta ? "A conversão abaixo do ideal indica que você atrai o ICP errado ou o funil está furado." : "Conversão saudável. Foco total em escalar."; break;
+        case 4: comentario = isAlerta ? "Sem retenção, você vive da urgência de captar leads a todo custo." : "Retenção forte garante previsibilidade de caixa."; break;
+        case 5: comentario = isAlerta ? "Navegar sem rastreamento de origem é dar um tiro no escuro com o caixa do negócio." : "Rastreamento mapeado e validado."; break;
+        case 6: comentario = isAlerta ? "Operar no manual limita a escala. A inteligência comercial recupera perdas automaticamente." : "Máquina comercial em funcionamento."; break;
+        case 7: comentario = isAlerta ? "Se o seu custo operacional sobe junto com a receita, você não tem um negócio de escala." : "Modelo validado para volume qualificado."; break;
+        case 8: comentario = isAlerta ? "Falta de foco gasta energia com curiosos e tarefas que não giram o ponteiro do caixa." : "Priorização 80/20 validada."; break;
+        case 9: comentario = "O timing dita a velocidade em que você estanca a perda de leads na sua operação."; break;
+      }
+
+      htmlRaioX += `
+        <div style="background: rgba(255,255,255,0.04); border: 1px solid #333; border-radius: 12px; padding: 1.25rem;">
+          ${badge}
+          <h5 style="color: var(--plug-gold); font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">${q.pilar}</h5>
+          <p style="color: #ffffff; font-size: 0.88rem; margin-bottom: 0.85rem; line-height: 1.5;"><em>"${opt.txt}"</em></p>
+          <div style="border-top: 1px dashed #444; padding-top: 0.85rem;">
+            <p style="color: #cccccc; font-size: 0.82rem; line-height: 1.6;"><strong>Diagnóstico FNW:</strong> ${comentario}</p>
+          </div>
+        </div>
+      `;
+    });
+    htmlRaioX += `</div>`;
+
+    let iconPonto = '▪️';
+    let iconOla = '👋';
+    let iconGrafico = '📊';
+    let iconEmpresa = '💼';
+    let iconDinheiro = '💸';
+    let iconAlerta = '🚨';
+
+    let respostasWhatsApp = userScores.map((s, idx) => `${iconPonto} *${questions[idx].pilar}:*\n_${questions[idx].options[s.index].txt}_`).join('\n\n');
+    let numeroWhatsAppOficial = "5548999129069"; 
+
+    let baseMsg = `Olá! ${iconOla} Sou o(a) *${nome}* da *${empresa}* e concluí o Raio-X FNW.\n\n${iconGrafico} *Score:* ${totalScore}/100\n${iconEmpresa} *Setor:* ${tipo}\n\n*— 💰 MATEMÁTICA DO NEGÓCIO —*\n${iconDinheiro} *Ticket:* R$ ${ticket}\n📦 *Vol Atual:* ${volAtual} | *Cap. Plena:* ${volPleno}\n${iconAlerta} *Dinheiro na Mesa: ${granaPerdida} / mês*\n\n*— MEU RAIO-X —*\n\n${respostasWhatsApp}\n\n`;
+
+    let msgAlta = baseMsg + `Gostaria de ver como instalar o filtro do Link da Bio na minha operação para turbinar minhas vendas trazendo leads já mastigados.`;
+    let linkAlta = `https://api.whatsapp.com/send?phone=${numeroWhatsAppOficial}&text=${encodeURIComponent(msgAlta)}`;
+
+    let msgBaixa = baseMsg + `Gostaria de plugar o filtro de qualificação para blindar minha captação e parar de perder tempo atendendo curiosos.`;
+    let linkBaixa = `https://api.whatsapp.com/send?phone=${numeroWhatsAppOficial}&text=${encodeURIComponent(msgBaixa)}`;
+    
+    document.getElementById('cta-vendedor-qualificado').href = linkAlta;
+    document.getElementById('cta-vendedor-lst').href = linkBaixa;
+
+    document.getElementById('plugai-popup-link').href = linkAlta;
+    document.getElementById('lst-popup-link').href = linkBaixa;
+
+    if (totalScore >= 65) {
+      document.getElementById('box-cta-qualificado').style.display = 'block';
+      document.getElementById('box-cta-desqualificado').style.display = 'none';
+
+      statusEl.innerHTML = '⚡ NEGÓCIO QUALIFICADO PARA ESCALA';
+      statusEl.style.cssText = 'padding:1rem;border-radius:14px;margin-bottom:1.25rem;text-align:center;font-weight:900;text-transform:uppercase;background:rgba(0,112,243,0.15);color:var(--plug-gold);border:1px solid rgba(0,112,243,0.3);';
+      
+      htmlRaioX += `
+        <div style="padding: 1.25rem; background: rgba(0,112,243,0.05); border: 1px solid rgba(0,112,243,0.3); border-radius: 12px; text-align: left;">
+          <h4 style="color:var(--plug-gold); font-size:0.9rem; font-weight:900; margin-bottom:0.5rem; text-transform:uppercase;">Veredito: Hora de Otimizar a Qualificação</h4>
+          <p style="color:#cccccc; font-size:0.85rem; line-height:1.6;">Sua operação parece estar em um sólido caminho de crescimento. Mas talvez você ainda esteja deixando receita na mesa. Nós podemos turbinar isso instalando o nosso Filtro LST no seu Link da Bio, trazendo apenas os leads qualificados e mastigados com muito menos esforço da sua equipe.</p>
+        </div>
+      `;
+      summaryEl.innerHTML = htmlRaioX;
+      
+      setTimeout(() => { abrirModalConversao('plugai', linkAlta, totalScore); }, 300);
+
+    } else {
+      document.getElementById('box-cta-desqualificado').style.display = 'block';
+      document.getElementById('box-cta-qualificado').style.display = 'none';
+
+      statusEl.innerHTML = '🚨 ALERTA DE EFICIÊNCIA COMERCIAL';
+      statusEl.style.cssText = 'padding:1rem;border-radius:14px;margin-bottom:1.25rem;text-align:center;font-weight:900;text-transform:uppercase;background:rgba(255,64,96,0.15);color:#FF4060;border:1px solid rgba(255,64,96,0.3);';
+      
+      htmlRaioX += `
+        <div style="padding: 1.25rem; background: rgba(255,64,96,0.05); border: 1px solid rgba(255,64,96,0.3); border-radius: 12px; text-align: left;">
+          <h4 style="color:#FF4060; font-size:0.9rem; font-weight:900; margin-bottom:0.5rem; text-transform:uppercase;">Veredito: Estancar a Receita na Mesa</h4>
+          <p style="color:#cccccc; font-size:0.85rem; line-height:1.6; margin-bottom: 1rem;">Sua operação pode estar deixando receita na mesa. Você está perdendo tempo e energia atendendo curiosos no WhatsApp. Sua prioridade imediata é plugar nosso Filtro LST na sua captação para focar apenas em pacientes prontos para comprar.</p>
+        </div>
+      `;
+      summaryEl.innerHTML = htmlRaioX;
+
+      setTimeout(() => { abrirModalConversao('lst', linkBaixa, totalScore); }, 300);
+    }
+  }, 1200);
+}
+
+function animateScore(target) {
+  let circle = document.getElementById('score-circle'), valueEl = document.getElementById('score-value'), start = performance.now();
+  function update(now) {
+    let progress = Math.min((now - start) / 1800, 1);
+    let current = Math.floor(progress * target);
+    valueEl.innerText = current;
+    circle.style.strokeDashoffset = CIRCUMFERENCE - (progress * (target / 100) * CIRCUMFERENCE);
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+function abrirModalConversao(tipo, url, pct) {
+  let modalId = tipo === 'plugai' ? 'plugai-popup-aviso' : 'lst-popup-aviso';
+  let linkId = tipo === 'plugai' ? 'plugai-popup-link' : 'lst-popup-link';
+  let scoreId = tipo === 'plugai' ? 'plugai-popup-score' : 'lst-popup-score';
+  let arcId = tipo === 'plugai' ? 'plugai-modal-arc' : 'lst-modal-arc';
+
+  var av = document.getElementById(modalId);
+  if(!av) return;
+  av.style.display = 'flex';
+  
+  var a = document.getElementById(linkId);
+  if(a) a.href = url;
+  
+  var sc = document.getElementById(scoreId), arc = document.getElementById(arcId), CIRC = 377;
+  if(sc && arc) {
+    arc.style.strokeDashoffset = CIRC;
+    sc.textContent = '0';
+    var cur = 0, target = Math.round(pct), iv = setInterval(function(){
+      cur += 2;
+      if(cur >= target) { cur = target; clearInterval(iv); }
+      sc.textContent = cur;
+      arc.style.strokeDashoffset = CIRC - (CIRC * (cur / 100));
+    }, 18);
+  }
+
+  redirectTimeout = setTimeout(function() {
+    window.open(url, '_blank');
+  }, 4000);
+}
+</script>
+</body>
+</html>
